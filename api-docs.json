@@ -1,0 +1,382 @@
+{
+  "openapi": "3.0.1",
+  "info": { "title": "OpenAPI definition", "version": "v0" },
+  "servers": [{ "url": "http://localhost:8080", "description": "Generated server url" }],
+  "paths": {
+    "/trips/{tripId}": {
+      "get": {
+        "tags": ["trip-controller"],
+        "operationId": "getTripDetails",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/TripModel" } } }
+          }
+        }
+      },
+      "put": {
+        "tags": ["trip-controller"],
+        "operationId": "updateTripDetails",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/TripRequestPayload" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/TripModel" } } }
+          }
+        }
+      }
+    },
+    "/trips/{tripId}/new-link": {
+      "post": {
+        "tags": ["trip-controller"],
+        "operationId": "createNewLink",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/LinkRequestPayload" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "string" } } } }
+        }
+      }
+    },
+    "/trips/{tripId}/new-invite": {
+      "post": {
+        "tags": ["trip-controller"],
+        "operationId": "inviteNewParticipants",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ParticipantRequestPayload" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "string" } } } }
+        }
+      }
+    },
+    "/trips/{tripId}/new-activity": {
+      "post": {
+        "tags": ["trip-controller"],
+        "operationId": "createNewActivity",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ActivityRequestPayload" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "string" } } } }
+        }
+      }
+    },
+    "/trips/create-trip": {
+      "post": {
+        "tags": ["trip-controller"],
+        "operationId": "createTrip",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/TripRequestPayload" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": { "schema": { "$ref": "#/components/schemas/TripCreateResponse" } }
+            }
+          }
+        }
+      }
+    },
+    "/participants/{id}/confirm": {
+      "post": {
+        "tags": ["participant-controller"],
+        "operationId": "confirmParticipation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ParticipantRequestPayload" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "string" } } } }
+        }
+      }
+    },
+    "/trips/{tripId}/participants": {
+      "get": {
+        "tags": ["trip-controller"],
+        "operationId": "getAllParticipants",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/ParticipantData" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trips/{tripId}/links": {
+      "get": {
+        "tags": ["trip-controller"],
+        "operationId": "getAllLinks",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/LinkData" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trips/{tripId}/confirm": {
+      "get": {
+        "tags": ["trip-controller"],
+        "operationId": "confirmTrip",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/TripModel" } } }
+          }
+        }
+      }
+    },
+    "/trips/{tripId}/activities": {
+      "get": {
+        "tags": ["trip-controller"],
+        "operationId": "getAllActivities",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/ActivityData" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trips/{email}/trips-by-email": {
+      "get": {
+        "tags": ["trip-controller"],
+        "operationId": "getTripsByEmail",
+        "parameters": [
+          { "name": "email", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/TripModel" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trips/list-trips": {
+      "get": {
+        "tags": ["trip-controller"],
+        "operationId": "getAllTrips",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/TripModel" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TripRequestPayload": {
+        "type": "object",
+        "properties": {
+          "destination": { "type": "string" },
+          "start_at": { "type": "string" },
+          "end_at": { "type": "string" },
+          "emails_to_invite": { "type": "array", "items": { "type": "string" } },
+          "owner_name": { "type": "string" },
+          "owner_email": { "type": "string" }
+        }
+      },
+      "TripModel": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "destination": { "type": "string" },
+          "startAt": { "type": "string", "format": "date-time" },
+          "endAt": { "type": "string", "format": "date-time" },
+          "isConfirmed": { "type": "boolean" },
+          "ownerName": { "type": "string" },
+          "ownerEmail": { "type": "string" }
+        }
+      },
+      "LinkRequestPayload": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string" },
+          "trip_id": { "type": "string" }
+        }
+      },
+      "ParticipantRequestPayload": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "email": { "type": "string" },
+          "trip_id": { "type": "string" }
+        }
+      },
+      "ActivityRequestPayload": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "occurs_at": { "type": "string" },
+          "trip_id": { "type": "string" }
+        }
+      },
+      "TripCreateResponse": {
+        "type": "object",
+        "properties": { "tripId": { "type": "string", "format": "uuid" } }
+      },
+      "ParticipantData": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "name": { "type": "string" },
+          "email": { "type": "string" },
+          "is_confirmed": { "type": "boolean" }
+        }
+      },
+      "LinkData": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "title": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      },
+      "ActivityData": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "title": { "type": "string" },
+          "occurs_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}
