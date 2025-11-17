@@ -135,6 +135,7 @@ export function CreateTripModal({
                   <FormItem>
                     <FormControl>
                       <LocationSelector
+                        placeholder="Selecione o pais"
                         onCountryChange={(country) => {
                           form.setValue('country', country?.name || '')
                         }}

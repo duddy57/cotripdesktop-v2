@@ -21,9 +21,16 @@ interface TripHomeProps {
 }
 
 export function TripHome({ email, onViewDetails }: TripHomeProps) {
-  const { data, isLoading } = useGetTripsByEmail({
-    email
-  })
+  const { data, isLoading } = useGetTripsByEmail(
+    {
+      email
+    },
+    {
+      query: {
+        queryKey: ['trips']
+      }
+    }
+  )
 
   if (isLoading) return <Skeleton className="h-5 w-[100px] rounded-full" />
 

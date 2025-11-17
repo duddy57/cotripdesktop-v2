@@ -53,9 +53,10 @@ interface CountryProps {
 interface LocationSelectorProps {
   disabled?: boolean
   onCountryChange?: (country: CountryProps | null) => void
+  placeholder?: string
 }
 
-const LocationSelector = ({ disabled, onCountryChange }: LocationSelectorProps) => {
+const LocationSelector = ({ disabled, onCountryChange, placeholder }: LocationSelectorProps) => {
   const [selectedCountry, setSelectedCountry] = useState<CountryProps | null>(null)
   const [openCountryDropdown, setOpenCountryDropdown] = useState(false)
 
@@ -85,7 +86,7 @@ const LocationSelector = ({ disabled, onCountryChange }: LocationSelectorProps) 
                 <span>{selectedCountry.name}</span>
               </div>
             ) : (
-              <span>Select Country...</span>
+              <span>{placeholder || 'Select Country...'}</span>
             )}
             <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />
           </Button>
