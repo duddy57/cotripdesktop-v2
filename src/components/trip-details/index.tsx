@@ -1,18 +1,13 @@
 import { TripDetailsHeader } from './trip-detail-header'
 import { Button } from '../ui/button'
 import { ArrowLeftIcon } from 'lucide-react'
-import {
-  useGetAllActivities,
-  useGetAllLinks,
-  useGetAllParticipants,
-  useGetAllTrips,
-  useGetTripDetails
-} from '@/generated'
+
 import { Skeleton } from '../ui/skeleton'
 import { CreateActivityModal } from '../create-activity-modal'
 import { TripDetailsActivity } from './trip-details-activity'
 import { TripDetailsLinks } from './trip-details-links'
 import { TripDetailsGuests } from './trip-details-guests'
+import { useGetAllActivities, useGetAllLinks, useGetTripDetails, useListByTrip } from '@/generated'
 
 interface TripDetailsPageProps {
   tripId: string
@@ -53,7 +48,7 @@ export function TripDetailsPage({ tripId, onNavigateBack }: TripDetailsPageProps
     }
   )
 
-  const { data: guests, isLoading: guestsLoading } = useGetAllParticipants(
+  const { data: guests, isLoading: guestsLoading } = useListByTrip(
     {
       tripId
     },
@@ -65,7 +60,11 @@ export function TripDetailsPage({ tripId, onNavigateBack }: TripDetailsPageProps
   )
 
   if (isLoading || activitiesLoading || linksLoading || guestsLoading)
-    return <Skeleton className="h-64" />
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Skeleton className="h-64 w-full max-w-6xl" />
+      </div>
+    )
 
   return (
     <div className="max-w-6xl px-6 py-10 mx-auto space-y-8">
@@ -102,7 +101,7 @@ export function TripDetailsPage({ tripId, onNavigateBack }: TripDetailsPageProps
 
           <div className="w-full h-px bg-zinc-800" />
 
-          <TripDetailsGuests tripId={tripId} guests={guests || []} />
+          <TripDetailsGuests guests={guests || []} />
         </div>
       </main>
     </div>

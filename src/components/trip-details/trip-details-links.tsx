@@ -1,6 +1,5 @@
-import { Link2, Plus } from 'lucide-react'
-import { Button } from '../ui/button'
-import { GetAllLinks200 } from '@/generated'
+import { Link2 } from 'lucide-react'
+import type { GetAllLinks200 } from '@/generated'
 import { CreateLinkModal } from '../create-link-modal'
 
 interface TripDetailsLinksProps {

@@ -1,4 +1,3 @@
-import { url } from 'node:inspector/promises'
 import { z } from 'zod'
 
 export const createTripSchema = z

@@ -32,7 +32,12 @@ export function TripHome({ email, onViewDetails }: TripHomeProps) {
     }
   )
 
-  if (isLoading) return <Skeleton className="h-5 w-[100px] rounded-full" />
+  if (isLoading)
+    return (
+      <div className="flex items-center justify-center h-screen w-screen">
+        <Skeleton className="h-5 w-[100px] rounded-full" />
+      </div>
+    )
 
   return (
     <div className="h-screen w-screen bg-zinc-950">

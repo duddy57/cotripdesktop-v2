@@ -18,7 +18,7 @@
         "responses": {
           "200": {
             "description": "OK",
-            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/TripModel" } } }
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/TripGetDTO" } } }
           }
         }
       },
@@ -42,15 +42,13 @@
         "responses": {
           "200": {
             "description": "OK",
-            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/TripModel" } } }
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/TripGetDTO" } } }
           }
         }
-      }
-    },
-    "/trips/{tripId}/new-link": {
-      "post": {
+      },
+      "delete": {
         "tags": ["trip-controller"],
-        "operationId": "createNewLink",
+        "operationId": "deleteTrip",
         "parameters": [
           {
             "name": "tripId",
@@ -59,24 +57,18 @@
             "schema": { "type": "string", "format": "uuid" }
           }
         ],
-        "requestBody": {
-          "content": {
-            "application/json": { "schema": { "$ref": "#/components/schemas/LinkRequestPayload" } }
-          },
-          "required": true
-        },
         "responses": {
           "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "string" } } } }
         }
       }
     },
-    "/trips/{tripId}/new-invite": {
-      "post": {
-        "tags": ["trip-controller"],
-        "operationId": "inviteNewParticipants",
+    "/participants/{id}": {
+      "put": {
+        "tags": ["participant-controller"],
+        "operationId": "updateDetails",
         "parameters": [
           {
-            "name": "tripId",
+            "name": "id",
             "in": "path",
             "required": true,
             "schema": { "type": "string", "format": "uuid" }
@@ -93,15 +85,135 @@
         "responses": {
           "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "string" } } } }
         }
+      },
+      "delete": {
+        "tags": ["participant-controller"],
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "string" } } } }
+        }
       }
     },
-    "/trips/{tripId}/new-activity": {
-      "post": {
-        "tags": ["trip-controller"],
-        "operationId": "createNewActivity",
+    "/links/{tripId}/links/{linkId}": {
+      "get": {
+        "tags": ["links-controller"],
+        "operationId": "getLinkById",
         "parameters": [
           {
             "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "linkId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/LinkData" } } }
+          }
+        }
+      },
+      "put": {
+        "tags": ["links-controller"],
+        "operationId": "updateLink",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "linkId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/LinkRequestPayload" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/LinkData" } } }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["links-controller"],
+        "operationId": "deleteLink",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "linkId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/activities/{tripId}/activities/{activityId}": {
+      "get": {
+        "tags": ["activities-controller"],
+        "operationId": "getActivityById",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "activityId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/ActivityData" } } }
+          }
+        }
+      },
+      "put": {
+        "tags": ["activities-controller"],
+        "operationId": "updateActivity",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": { "type": "string", "format": "uuid" }
@@ -116,8 +228,30 @@
           "required": true
         },
         "responses": {
-          "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "string" } } } }
+          "200": {
+            "description": "OK",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/ActivityData" } } }
+          }
         }
+      },
+      "delete": {
+        "tags": ["activities-controller"],
+        "operationId": "deleteActivity",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "activityId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": { "200": { "description": "OK" } }
       }
     },
     "/trips/create-trip": {
@@ -165,10 +299,10 @@
         }
       }
     },
-    "/trips/{tripId}/participants": {
-      "get": {
-        "tags": ["trip-controller"],
-        "operationId": "getAllParticipants",
+    "/links/{tripId}/new-link": {
+      "post": {
+        "tags": ["links-controller"],
+        "operationId": "createNewLink",
         "parameters": [
           {
             "name": "tripId",
@@ -177,25 +311,21 @@
             "schema": { "type": "string", "format": "uuid" }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/LinkRequestPayload" } }
+          },
+          "required": true
+        },
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "array",
-                  "items": { "$ref": "#/components/schemas/ParticipantData" }
-                }
-              }
-            }
-          }
+          "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "string" } } } }
         }
       }
     },
-    "/trips/{tripId}/links": {
-      "get": {
-        "tags": ["trip-controller"],
-        "operationId": "getAllLinks",
+    "/activities/{tripId}/new-activity": {
+      "post": {
+        "tags": ["activities-controller"],
+        "operationId": "createNewActivity",
         "parameters": [
           {
             "name": "tripId",
@@ -204,15 +334,16 @@
             "schema": { "type": "string", "format": "uuid" }
           }
         ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/LinkData" } }
-              }
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ActivityRequestPayload" }
             }
-          }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "string" } } } }
         }
       }
     },
@@ -231,34 +362,7 @@
         "responses": {
           "200": {
             "description": "OK",
-            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/TripModel" } } }
-          }
-        }
-      }
-    },
-    "/trips/{tripId}/activities": {
-      "get": {
-        "tags": ["trip-controller"],
-        "operationId": "getAllActivities",
-        "parameters": [
-          {
-            "name": "tripId",
-            "in": "path",
-            "required": true,
-            "schema": { "type": "string", "format": "uuid" }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "array",
-                  "items": { "$ref": "#/components/schemas/ActivityData" }
-                }
-              }
-            }
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/TripGetDTO" } } }
           }
         }
       }
@@ -291,7 +395,108 @@
             "description": "OK",
             "content": {
               "*/*": {
-                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/TripModel" } }
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/TripGetDTO" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/participants/{tripId}": {
+      "get": {
+        "tags": ["participant-controller"],
+        "operationId": "listByTrip",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/ParticipantData" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/participants/by-id/{id}": {
+      "get": {
+        "tags": ["participant-controller"],
+        "operationId": "getById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/ParticipantData" } } }
+          }
+        }
+      }
+    },
+    "/links/{tripId}/links": {
+      "get": {
+        "tags": ["links-controller"],
+        "operationId": "getAllLinks",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/LinkData" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/activities/{tripId}/activities": {
+      "get": {
+        "tags": ["activities-controller"],
+        "operationId": "getAllActivities",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/ActivityData" }
+                }
               }
             }
           }
@@ -312,6 +517,60 @@
           "owner_email": { "type": "string" }
         }
       },
+      "TripGetDTO": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "destination": { "type": "string" },
+          "startAt": { "type": "string", "format": "date-time" },
+          "endAt": { "type": "string", "format": "date-time" },
+          "isConfirmed": { "type": "boolean" }
+        }
+      },
+      "ParticipantRequestPayload": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "email": { "type": "string" },
+          "trip_id": { "type": "string" }
+        }
+      },
+      "LinkRequestPayload": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string" },
+          "trip_id": { "type": "string" }
+        }
+      },
+      "LinkData": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "title": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      },
+      "ActivityRequestPayload": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "occurs_at": { "type": "string" },
+          "trip_id": { "type": "string" }
+        }
+      },
+      "ActivityData": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "title": { "type": "string" },
+          "occurs_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "TripCreateResponse": {
+        "type": "object",
+        "properties": { "tripId": { "type": "string", "format": "uuid" } }
+      },
       "TripModel": {
         "type": "object",
         "properties": {
@@ -324,34 +583,6 @@
           "ownerEmail": { "type": "string" }
         }
       },
-      "LinkRequestPayload": {
-        "type": "object",
-        "properties": {
-          "title": { "type": "string" },
-          "url": { "type": "string" },
-          "trip_id": { "type": "string" }
-        }
-      },
-      "ParticipantRequestPayload": {
-        "type": "object",
-        "properties": {
-          "name": { "type": "string" },
-          "email": { "type": "string" },
-          "trip_id": { "type": "string" }
-        }
-      },
-      "ActivityRequestPayload": {
-        "type": "object",
-        "properties": {
-          "title": { "type": "string" },
-          "occurs_at": { "type": "string" },
-          "trip_id": { "type": "string" }
-        }
-      },
-      "TripCreateResponse": {
-        "type": "object",
-        "properties": { "tripId": { "type": "string", "format": "uuid" } }
-      },
       "ParticipantData": {
         "type": "object",
         "properties": {
@@ -359,22 +590,6 @@
           "name": { "type": "string" },
           "email": { "type": "string" },
           "is_confirmed": { "type": "boolean" }
-        }
-      },
-      "LinkData": {
-        "type": "object",
-        "properties": {
-          "id": { "type": "string", "format": "uuid" },
-          "title": { "type": "string" },
-          "url": { "type": "string" }
-        }
-      },
-      "ActivityData": {
-        "type": "object",
-        "properties": {
-          "id": { "type": "string", "format": "uuid" },
-          "title": { "type": "string" },
-          "occurs_at": { "type": "string", "format": "date-time" }
         }
       }
     }

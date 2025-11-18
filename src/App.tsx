@@ -7,6 +7,7 @@ import { TripDetailsPage } from './components/trip-details'
 import { Toaster } from './components/ui/sonner'
 import { queryClient } from './lib/react-query'
 import '../src/App.css'
+import { LogoutButton } from './components/logout-button'
 
 export function App() {
   const email = localStorage.getItem('email')
@@ -25,11 +26,14 @@ export function App() {
       <QueryClientProvider client={queryClient}>
         <Toaster />
         {email ? (
-          selectedTripId ? (
-            <TripDetailsPage tripId={selectedTripId} onNavigateBack={handleBackToList} />
-          ) : (
-            <TripHome email={email} onViewDetails={handleViewTripDetails} />
-          )
+          <>
+            {selectedTripId ? (
+              <TripDetailsPage tripId={selectedTripId} onNavigateBack={handleBackToList} />
+            ) : (
+              <TripHome email={email} onViewDetails={handleViewTripDetails} />
+            )}
+            <LogoutButton />
+          </>
         ) : (
           <SetEmailForm />
         )}

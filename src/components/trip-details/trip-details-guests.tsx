@@ -1,16 +1,15 @@
 import Avatar from 'boring-avatars'
-import type { GetAllParticipants200 } from '@/generated'
-import { CreateActivityModal } from '../create-activity-modal'
-import { CreateParticipantModal } from '../create-participant-modal'
+import type { ListByTrip200 } from '@/generated'
 
 interface TripDetailsGuestsProps {
-  guests: GetAllParticipants200
-  tripId: string
+  guests: ListByTrip200
 }
 
-export function TripDetailsGuests({ guests, tripId }: TripDetailsGuestsProps) {
+export function TripDetailsGuests({ guests }: TripDetailsGuestsProps) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
+      <h2 className="font-semibold text-xl">Participantes</h2>
+
       {guests.map((guest) => (
         <div key={guest.id} className="flex items-center space-x-4">
           <Avatar name={guest.name} variant="beam" />
@@ -20,14 +19,6 @@ export function TripDetailsGuests({ guests, tripId }: TripDetailsGuestsProps) {
           </div>
         </div>
       ))}
-      <CreateParticipantModal
-        buttonLabel="Convidar"
-        buttonVariants="secondary"
-        title="Convide um novo participante"
-        tripId={tripId}
-        className="w-full font-bold"
-        description="Envie um convite para um novo participante"
-      />
     </div>
   )
 }
